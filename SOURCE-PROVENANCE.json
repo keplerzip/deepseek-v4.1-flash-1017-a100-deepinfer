@@ -1,140 +1,170 @@
 {
-  "release": "20261115-R9-EXPERIMENTAL",
-  "upstream_pr": "https://github.com/vllm-project/vllm/pull/66497",
-  "upstream_head": "d423120cdc36d4cf8456f43ddfcc654b0c69c5ea",
-  "upstream_base": "ace415c06892a6119c88c8c57ed6fd761b722e32",
-  "base_wheel": "vllm-0.34.0rc1.dev253+gace415c06-cp38-abi3-manylinux_2_28_x86_64.whl",
-  "base_wheel_sha256": "f693db0b2cb769ac882803371a7c072c0d0da5d685d5a69aa7c16d98e4c1ae1b",
-  "native_binaries": [
-    {
-      "path": "vllm/_C_stable_libtorch.abi3.so",
-      "size": 89648192,
-      "sha256": "353dbe919cccde480d86dcd8d29216423cf5953d1555a11202867af9c6b40bd3"
+  "release": "20261201-R10",
+  "base_tag": "r9-stable-20261116",
+  "base_commit": "5f152df19490387e1db7c2d91725d2064d319936",
+  "base_image": "sha256:69166b5d0f234671d732ddbd76ca2af91e321b8ca826ecedc22beb4acf13e8f9",
+  "inherited_r9_sources": {
+    "release": "20261115-R9-EXPERIMENTAL",
+    "upstream_pr": "https://github.com/vllm-project/vllm/pull/66497",
+    "upstream_head": "d423120cdc36d4cf8456f43ddfcc654b0c69c5ea",
+    "upstream_base": "ace415c06892a6119c88c8c57ed6fd761b722e32",
+    "base_wheel": "vllm-0.34.0rc1.dev253+gace415c06-cp38-abi3-manylinux_2_28_x86_64.whl",
+    "base_wheel_sha256": "f693db0b2cb769ac882803371a7c072c0d0da5d685d5a69aa7c16d98e4c1ae1b",
+    "native_binaries": [
+      {
+        "path": "vllm/_C_stable_libtorch.abi3.so",
+        "size": 89648192,
+        "sha256": "353dbe919cccde480d86dcd8d29216423cf5953d1555a11202867af9c6b40bd3"
+      },
+      {
+        "path": "vllm/_deepselect_C.abi3.so",
+        "size": 4916728,
+        "sha256": "b121ae7460ae400e9e7d1084d430cc52ac97a4f485394c40319b2b267f87d1e9"
+      },
+      {
+        "path": "vllm/_flashkda_C.abi3.so",
+        "size": 7487960,
+        "sha256": "c6368af524bc571a7bdcf9cd5ab39125e40b5c775f5126e8e5b73d5d36d92339"
+      },
+      {
+        "path": "vllm/_flashmla_C.abi3.so",
+        "size": 3853504,
+        "sha256": "e21d53a7df8856705719c5890051d4cb450d1951ca18797102665745cb299a27"
+      },
+      {
+        "path": "vllm/_flashmla_extension_C.abi3.so",
+        "size": 219792,
+        "sha256": "78f2ce1f8d6bd1d94121ed7424ea3070957ca4182df92a71221298424d810793"
+      },
+      {
+        "path": "vllm/_moe_C_stable_libtorch.abi3.so",
+        "size": 32538792,
+        "sha256": "97d28a4519be454c6c30eb9cc8874a15bbabb379b1f4eb57dd1e45459b67a293"
+      },
+      {
+        "path": "vllm/cumem_allocator.abi3.so",
+        "size": 27264,
+        "sha256": "92ad21a86537952bd9229c2ecd88ac66a5787f37ec60ddf8b26be3ff04205c32"
+      },
+      {
+        "path": "vllm/fs_io_C.abi3.so",
+        "size": 27592,
+        "sha256": "1214f5bbe44bf7f5efc714c05a4af4a608478ebb1aa2701db4c20bf544580be2"
+      },
+      {
+        "path": "vllm/spinloop.abi3.so",
+        "size": 16872,
+        "sha256": "d9611e3b08ab8ed4ec80c28d483371aad10b212ab597603e60452ab0e8549b7f"
+      },
+      {
+        "path": "vllm/third_party/deep_gemm/_C_extension.abi3.so",
+        "size": 29987840,
+        "sha256": "3c694566d69d008db524605020a85d8bd76a5a0e45ab7aa39d0b7532d46671be"
+      },
+      {
+        "path": "vllm/vllm_flash_attn/_vllm_fa2_C.abi3.so",
+        "size": 76577240,
+        "sha256": "9894f54a83a349cd0f767ca211f88e9f6c8cf04237f8aa56eb03b424f66a596e"
+      },
+      {
+        "path": "vllm/vllm_flash_attn/_vllm_fa3_C.abi3.so",
+        "size": 56077728,
+        "sha256": "c67e4615f4fa3eec9084b3fa7f9cf83bcaf8b655231b1a6c38aabf4b95c0236b"
+      }
+    ],
+    "r7_protocol": {
+      "adapter/stream_integrity.py": {
+        "sha256": "e74a797d769f4be50762b0a15622167769952f585750e702ca264bbd6f186b5a",
+        "identical_to_r7": true
+      },
+      "adapter/native_token_usage.py": {
+        "sha256": "4b0ba292ced26c7dc33060cba1d885eafb0e558396d568ba0f513c4ed1fce96b",
+        "identical_to_r7": true
+      },
+      "vendor/official-recipe/source/server-py/main.py": {
+        "sha256": "07c3c12723a2ceabc07610122b88b3f5f6e8bf6b90173c1f49e884b63936748f",
+        "identical_to_r7": true
+      }
     },
-    {
-      "path": "vllm/_deepselect_C.abi3.so",
-      "size": 4916728,
-      "sha256": "b121ae7460ae400e9e7d1084d430cc52ac97a4f485394c40319b2b267f87d1e9"
-    },
-    {
-      "path": "vllm/_flashkda_C.abi3.so",
-      "size": 7487960,
-      "sha256": "c6368af524bc571a7bdcf9cd5ab39125e40b5c775f5126e8e5b73d5d36d92339"
-    },
-    {
-      "path": "vllm/_flashmla_C.abi3.so",
-      "size": 3853504,
-      "sha256": "e21d53a7df8856705719c5890051d4cb450d1951ca18797102665745cb299a27"
-    },
-    {
-      "path": "vllm/_flashmla_extension_C.abi3.so",
-      "size": 219792,
-      "sha256": "78f2ce1f8d6bd1d94121ed7424ea3070957ca4182df92a71221298424d810793"
-    },
-    {
-      "path": "vllm/_moe_C_stable_libtorch.abi3.so",
-      "size": 32538792,
-      "sha256": "97d28a4519be454c6c30eb9cc8874a15bbabb379b1f4eb57dd1e45459b67a293"
-    },
-    {
-      "path": "vllm/cumem_allocator.abi3.so",
-      "size": 27264,
-      "sha256": "92ad21a86537952bd9229c2ecd88ac66a5787f37ec60ddf8b26be3ff04205c32"
-    },
-    {
-      "path": "vllm/fs_io_C.abi3.so",
-      "size": 27592,
-      "sha256": "1214f5bbe44bf7f5efc714c05a4af4a608478ebb1aa2701db4c20bf544580be2"
-    },
-    {
-      "path": "vllm/spinloop.abi3.so",
-      "size": 16872,
-      "sha256": "d9611e3b08ab8ed4ec80c28d483371aad10b212ab597603e60452ab0e8549b7f"
-    },
-    {
-      "path": "vllm/third_party/deep_gemm/_C_extension.abi3.so",
-      "size": 29987840,
-      "sha256": "3c694566d69d008db524605020a85d8bd76a5a0e45ab7aa39d0b7532d46671be"
-    },
-    {
-      "path": "vllm/vllm_flash_attn/_vllm_fa2_C.abi3.so",
-      "size": 76577240,
-      "sha256": "9894f54a83a349cd0f767ca211f88e9f6c8cf04237f8aa56eb03b424f66a596e"
-    },
-    {
-      "path": "vllm/vllm_flash_attn/_vllm_fa3_C.abi3.so",
-      "size": 56077728,
-      "sha256": "c67e4615f4fa3eec9084b3fa7f9cf83bcaf8b655231b1a6c38aabf4b95c0236b"
-    }
-  ],
-  "r7_protocol": {
-    "adapter/stream_integrity.py": {
-      "sha256": "e74a797d769f4be50762b0a15622167769952f585750e702ca264bbd6f186b5a",
-      "identical_to_r7": true
-    },
-    "adapter/native_token_usage.py": {
-      "sha256": "4b0ba292ced26c7dc33060cba1d885eafb0e558396d568ba0f513c4ed1fce96b",
-      "identical_to_r7": true
-    },
-    "vendor/official-recipe/source/server-py/main.py": {
-      "sha256": "07c3c12723a2ceabc07610122b88b3f5f6e8bf6b90173c1f49e884b63936748f",
-      "identical_to_r7": true
-    }
+    "recipe_version": "0.2.0",
+    "recipe_wheel_sha256": "259812bf382bc82668b672707c5922095cc4f5f60a6c514ff89640bb62a746f7",
+    "note": "Native binaries pinned to R8; R9 backports only sealed Python/Triton sources. Official recipe wheel and server unchanged. GPU qualification pending.",
+    "real_a100_inference": "NOT_RUN",
+    "weights_included": false,
+    "base": "R8-HF2 / 761e37223bce5c5083ccd7b376a0815efb36a0d0",
+    "base_image": "sha256:0bf1394f4a736530656d5c365811a08c7034de72e9b211834e6b8299909e6ca7",
+    "local_overlay": "source/r9-overlay/manifest.json",
+    "model_update_check": "vendor/official-model-updates/CHECK.json",
+    "included_prs": [
+      {
+        "number": 66792,
+        "head": "1314b9e637571e2d21a68ecceab38193a6e1876a",
+        "url": "https://github.com/vllm-project/vllm/pull/66792"
+      },
+      {
+        "number": 67712,
+        "head": "2806929ad924d6db3ebead0352e09e088f04cc01",
+        "url": "https://github.com/vllm-project/vllm/pull/67712"
+      },
+      {
+        "number": 65282,
+        "head": "f1a1003f80926408c38c175ed548d43b7d1d71f1",
+        "url": "https://github.com/vllm-project/vllm/pull/65282"
+      },
+      {
+        "number": 65283,
+        "head": "fe4720517d45cfc47acd81716baabf2cf1f124e1",
+        "url": "https://github.com/vllm-project/vllm/pull/65283"
+      }
+    ],
+    "reviewed_not_enabled": [
+      {
+        "pr": 66497,
+        "latest": "f691d14a41c25088217d2251f25d7962e843601b",
+        "reason": "All 16 SM80-specific Python files unchanged; retain R8 base rather than importing 216 general-main commits"
+      },
+      {
+        "pr": 61869,
+        "reason": "GB300/SM103 TP4 specialized draft executor; A100 TP8 unsupported; fused Markov remains off with greedy draft"
+      },
+      {
+        "pr": 67745,
+        "reason": "SM86 block-FP8 Qwen linear tuning, not SM80 1017 MXFP4 experts"
+      },
+      {
+        "pr": 66534,
+        "reason": "Draft stacked top-k-only verification path; official recipe does not expose top_k and its stated top-p-only gate excludes our traffic; #66792 covers our top-p route"
+      },
+      {
+        "pr": 67427,
+        "reason": "Native vLLM parser frontend; our official recipe request/response route bypasses it; no replacement of official protocol"
+      }
+    ]
   },
-  "recipe_version": "0.2.0",
-  "recipe_wheel_sha256": "259812bf382bc82668b672707c5922095cc4f5f60a6c514ff89640bb62a746f7",
-  "note": "Native binaries pinned to R8; R9 backports sealed Python/Triton sources. Official recipe unchanged. Build-host GPU execution was not run; the deployment operator subsequently reported R9 benchmark/diagnosis PASS with no contamination. Quality/tools/512K results were not provided in that summary.",
-  "real_a100_inference": "USER_REPORTED_R9_PERFORMANCE_PASS",
+  "local_overlay": "source/r10-overlay/manifest.json",
+  "r10_upstream_changes": [
+    {
+      "pr": 66792,
+      "url": "https://github.com/vllm-project/vllm/pull/66792",
+      "commits": [
+        "c7737660934109265e3fc3b471dee0c8dcaf037a",
+        "743dd69886f20d60210c81dda9f169b898a110f1"
+      ],
+      "local_adaptation": "Unaligned inputs always use JIT pointer specialization."
+    },
+    {
+      "pr": 70067,
+      "url": "https://github.com/vllm-project/vllm/pull/70067",
+      "merge": "47c0f890d6086aa360dafa2c0e07f15e1f94ba87",
+      "scope": "DeepSeek V4.1 image-span gather"
+    }
+  ],
+  "host_kv": "Native R9 OffloadingConnector/TieringOffloadingSpec, local bounded HostRamTier, post-model TP-wide sizing, row-aligned staged registration.",
+  "community_reference": {
+    "repo": "https://github.com/canoziia/vllm-sm80",
+    "revision": "bbde1802b12e3ad2ad2c458f0d31153f9a65c2aa",
+    "scope": "SM80 LMCache deployment and prefix retention precedent. R10 uses its own native vLLM host tier."
+  },
   "weights_included": false,
-  "base": "R8-HF2 / 761e37223bce5c5083ccd7b376a0815efb36a0d0",
-  "base_image": "sha256:0bf1394f4a736530656d5c365811a08c7034de72e9b211834e6b8299909e6ca7",
-  "local_overlay": "source/r9-overlay/manifest.json",
-  "model_update_check": "vendor/official-model-updates/CHECK.json",
-  "included_prs": [
-    {
-      "number": 66792,
-      "head": "1314b9e637571e2d21a68ecceab38193a6e1876a",
-      "url": "https://github.com/vllm-project/vllm/pull/66792"
-    },
-    {
-      "number": 67712,
-      "head": "2806929ad924d6db3ebead0352e09e088f04cc01",
-      "url": "https://github.com/vllm-project/vllm/pull/67712"
-    },
-    {
-      "number": 65282,
-      "head": "f1a1003f80926408c38c175ed548d43b7d1d71f1",
-      "url": "https://github.com/vllm-project/vllm/pull/65282"
-    },
-    {
-      "number": 65283,
-      "head": "fe4720517d45cfc47acd81716baabf2cf1f124e1",
-      "url": "https://github.com/vllm-project/vllm/pull/65283"
-    }
-  ],
-  "reviewed_not_enabled": [
-    {
-      "pr": 66497,
-      "latest": "f691d14a41c25088217d2251f25d7962e843601b",
-      "reason": "All 16 SM80-specific Python files unchanged; retain R8 base rather than importing 216 general-main commits"
-    },
-    {
-      "pr": 61869,
-      "reason": "GB300/SM103 TP4 specialized draft executor; A100 TP8 unsupported; fused Markov remains off with greedy draft"
-    },
-    {
-      "pr": 67745,
-      "reason": "SM86 block-FP8 Qwen linear tuning, not SM80 1017 MXFP4 experts"
-    },
-    {
-      "pr": 66534,
-      "reason": "Draft stacked top-k-only verification path; official recipe does not expose top_k and its stated top-p-only gate excludes our traffic; #66792 covers our top-p route"
-    },
-    {
-      "pr": 67427,
-      "reason": "Native vLLM parser frontend; our official recipe request/response route bypasses it; no replacement of official protocol"
-    }
-  ],
-  "real_a100_inference_on_build_host": false,
-  "target_performance_record": "validation/target-r9-performance-20261116.json"
+  "target_r10_inference": "NOT_RUN"
 }

@@ -1,0 +1,14 @@
+W1201 12:52:58.838000 1 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:52:58.838000 1 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:52:58.839000 1 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:53:02.380000 1 torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+test_native_stage_to_ram_eviction_and_tp8_restore (test_r10_host_kv.EngineTierTests.test_native_stage_to_ram_eviction_and_tp8_restore) ... Loading out-of-tree offloading spec. This API is experimental and subject to change in the future as we iterate the design.
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Loading out-of-tree secondary tier. This API is experimental and subject to change in the future as we iterate the design.
+Secondary-tier KV is only valid for engines with the same parallel configuration; sharing it across TP sizes needs canonical_layout=true in kv_connector_extra_config, parallelism-agnostic KV cache layers, and no PP, DCP or PCP.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.071s
+
+OK

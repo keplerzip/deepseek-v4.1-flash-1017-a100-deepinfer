@@ -6,9 +6,9 @@ mkdir -p "$ROOT/dist"
 python3 "$ROOT/scripts/package_manifest.py" "$ROOT"
 parent=$(dirname -- "$ROOT")
 name=$(basename -- "$ROOT")
-archive="$ROOT/dist/DeepSeek-Flash-1017-A100-DeepInfer-20261115-R9-runtime.tar.gz"
+archive="$ROOT/dist/DeepSeek-Flash-1017-A100-DeepInfer-20261201-R10-runtime.tar.gz"
 if command -v pigz >/dev/null; then COMPRESS=(pigz -p 8 -1); else COMPRESS=(gzip -1); fi
-tar --transform="s|^$name|deepseek-v4.1-flash-1017-a100-deepinfer-r9|" --sort=name --mtime='UTC 2026-11-14 00:00:00' --owner=0 --group=0 --numeric-owner \
+tar --transform="s|^$name|deepseek-v4.1-flash-1017-a100-deepinfer-r10|" --sort=name --mtime='UTC 2026-12-01 00:00:00' --owner=0 --group=0 --numeric-owner \
   --exclude="$name/dist" --exclude="$name/runtime" --exclude="$name/.git" --exclude="$name/.build" \
   --exclude='__pycache__' --exclude='*.pyc' -C "$parent" -cf - "$name" | "${COMPRESS[@]}" > "$archive.partial"
 mv -- "$archive.partial" "$archive"

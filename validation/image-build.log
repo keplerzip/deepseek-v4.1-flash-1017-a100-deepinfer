@@ -1,0 +1,61 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.r10
+#1 transferring dockerfile: 1.21kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/deepseek-v4.1-flash-1017-a100-deepinfer:20261115-r9
+#2 DONE 0.0s
+
+#3 [ 1/12] FROM docker.io/library/deepseek-v4.1-flash-1017-a100-deepinfer:20261115-r9@sha256:69166b5d0f234671d732ddbd76ca2af91e321b8ca826ecedc22beb4acf13e8f9
+#3 resolve docker.io/library/deepseek-v4.1-flash-1017-a100-deepinfer:20261115-r9@sha256:69166b5d0f234671d732ddbd76ca2af91e321b8ca826ecedc22beb4acf13e8f9 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 25.69kB done
+#4 DONE 0.0s
+
+#5 [ 2/12] COPY source/r10-overlay/ /opt/deepinfer/source/r10-overlay/
+#5 CACHED
+
+#6 [ 3/12] COPY scripts/install_r10_overlay.py /opt/deepinfer/scripts/install_r10_overlay.py
+#6 CACHED
+
+#7 [ 4/12] RUN /opt/r8-venv/bin/python /opt/deepinfer/scripts/install_r10_overlay.py
+#7 CACHED
+
+#8 [ 5/12] COPY adapter/host*.py /opt/deepinfer/adapter/
+#8 DONE 0.1s
+
+#9 [ 6/12] COPY scripts/launch.py /opt/deepinfer/scripts/launch.py
+#9 DONE 0.1s
+
+#10 [ 7/12] COPY configs/runtime.json /opt/deepinfer/configs/runtime.json
+#10 DONE 0.1s
+
+#11 [ 8/12] COPY *.sh /opt/deepinfer/
+#11 DONE 0.1s
+
+#12 [ 9/12] COPY scripts/common.sh scripts/quality_suite.py scripts/cpu_checks.py /opt/deepinfer/scripts/
+#12 DONE 0.1s
+
+#13 [10/12] COPY tests/test_r10*.py tests/test_r8_workflow.py /opt/deepinfer/tests/
+#13 DONE 0.1s
+
+#14 [11/12] COPY LICENSE NOTICE VERSION /opt/deepinfer/
+#14 DONE 0.1s
+
+#15 [12/12] RUN /opt/r8-venv/bin/python -m compileall -q -f /opt/deepinfer/adapter/host*.py /opt/deepinfer/scripts/launch.py
+#15 DONE 0.2s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.7s done
+#16 exporting manifest sha256:5d1e6a6b5152f133cd6f40c480c07be2337fb7a9a527c163389cfbf3251a9032 0.0s done
+#16 exporting config sha256:8c28d0fd369f4ab31fba530e57f7102f86cf097e05736e3dcdc4d8221271fde2 0.0s done
+#16 exporting attestation manifest sha256:1069aec1e5475d19b8379dd39230f334ed2ff638807a629df3a8657868691827 0.0s done
+#16 exporting manifest list sha256:951e2c5f66b98e5f4741676a12e40d4a11b88fbd4f3097f97826a81d0133a6bc 0.0s done
+#16 naming to docker.io/library/deepseek-v4.1-flash-1017-a100-deepinfer:20261201-r10 done
+#16 unpacking to docker.io/library/deepseek-v4.1-flash-1017-a100-deepinfer:20261201-r10
+#16 unpacking to docker.io/library/deepseek-v4.1-flash-1017-a100-deepinfer:20261201-r10 0.2s done
+#16 DONE 0.9s

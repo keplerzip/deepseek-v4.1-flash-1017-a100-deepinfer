@@ -231,7 +231,7 @@ def compare(before, after):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--base-url',default='http://127.0.0.1:8005/v1')
-    p.add_argument('--label',default='R9');p.add_argument('--gsm-limit',type=int,default=200)
+    p.add_argument('--label',default='R10');p.add_argument('--gsm-limit',type=int,default=200)
     p.add_argument('--long-context',action='store_true')
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--compare',nargs=2,metavar=('BASELINE_REPORT','CANDIDATE_REPORT'))

@@ -2,7 +2,7 @@
 # Explicit real-model qualification, separate from startup and performance.
 set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/scripts/common.sh"
-label=R9
+label=R10
 base=http://127.0.0.1:8005/v1
 gsm=200
 baseline=
@@ -11,14 +11,14 @@ while (($#)); do
     --label) label=${2:?}; shift 2 ;;
     --base-url) base=${2:?}; shift 2 ;;
     --gsm-limit) gsm=${2:?}; shift 2 ;;
-    --baseline) baseline=${2:?Use /state/quality-R8.json}; shift 2 ;;
-    *) fail 'Usage: bash acceptance.sh [--label R8|R9] [--base-url URL/v1] [--gsm-limit 200|1319] [--baseline /state/quality-R8.json]' ;;
+    --baseline) baseline=${2:?Use /state/quality-R9.json}; shift 2 ;;
+    *) fail 'Usage: bash acceptance.sh [--label R9|R10] [--base-url URL/v1] [--gsm-limit 200|1319] [--baseline /state/quality-R9.json]' ;;
   esac
 done
 [[ "$label" =~ ^[A-Za-z0-9_-]+$ ]] || fail 'Invalid report label'
 image
 exec 9>"$STATE/operation.lock"
-flock -n 9 || fail 'Another R9 quality client is running'
+flock -n 9 || fail 'Another R10 quality client is running'
 client() {
   docker run --rm --pull never --runtime runc --network host --read-only --tmpfs /tmp:rw,size=1g \
     "${USER_ARGS[@]}" -v "$ROOT:/opt/deepinfer:ro" -v "$STATE:/state" \
@@ -51,7 +51,7 @@ if baseline:
     try:c=json.loads((p/f'compare-{label}.json').read_text())
     except (OSError,ValueError):c={}
     if c.get('status')!='PASS':issues.append('paired comparison needs review')
-elif label!='R8':issues.append('No R8 paired baseline supplied; standalone measurement only')
+elif label!='R9':issues.append('No R9 paired baseline supplied; standalone measurement only')
 r=dict(status=('PASS' if baseline else 'MEASURED') if not issues and rc=='0' else 'REVIEW_REQUIRED',issues=issues,label=label,
        scope='Real HTTP smoke, tools, sampled quality and 512K; finite tests do not establish broad model equivalence')
 (p/f'acceptance-{label}.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2))

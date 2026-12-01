@@ -1,7 +1,7 @@
-W1115 15:53:20.927000 1 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
-W1115 15:53:20.928000 1 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
-W1115 15:53:20.928000 1 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
-{"kernel": "_levels_kernel", "vocab": 129280, "target": "sm_80", "seconds": 0.3520194990001073, "shared_bytes": 1024, "registers": null, "cubin_sha256": "5850b0b13bcd368fbd220589b2d2780d17802f7ef97dc19481fe86932a776c89"}
-{"kernel": "_filter_kernel", "vocab": 129280, "target": "sm_80", "seconds": 15.072646155999792, "shared_bytes": 32768, "registers": null, "cubin_sha256": "1412093f69578e53d8a737b30f9323eb74f6ac6a9c2bc3dbdeb745b0662ce94d"}
-{"kernel": "_levels_kernel", "vocab": 129281, "target": "sm_80", "seconds": 0.0011493410002003657, "shared_bytes": 1024, "registers": null, "cubin_sha256": "5850b0b13bcd368fbd220589b2d2780d17802f7ef97dc19481fe86932a776c89"}
-{"kernel": "_filter_kernel", "vocab": 129281, "target": "sm_80", "seconds": 0.004863045999627502, "shared_bytes": 32768, "registers": null, "cubin_sha256": "1412093f69578e53d8a737b30f9323eb74f6ac6a9c2bc3dbdeb745b0662ce94d"}
+W1201 12:48:37.477000 1 r8-venv/lib/python3.12/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:48:37.477000 1 r8-venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:48:37.477000 1 r8-venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+{"kernel": "_levels_kernel", "vocab": 129280, "target": "sm_80", "seconds": 0.48210840800311416, "shared_bytes": 1024, "registers": null, "cubin_sha256": "73a6c73c22d3cc4cbb580612012ad69cb154e3bad6c99dba6270514a915d409a"}
+{"kernel": "_filter_kernel", "vocab": 129280, "target": "sm_80", "seconds": 19.593359113991028, "shared_bytes": 32768, "registers": null, "cubin_sha256": "9a9f8f7873b100e60606a0d76477a2ea79cc82d7371c3e57fefdcfbedc5e8f2d"}
+{"kernel": "_levels_kernel", "vocab": 129281, "target": "sm_80", "seconds": 0.0011426059936638921, "shared_bytes": 1024, "registers": null, "cubin_sha256": "73a6c73c22d3cc4cbb580612012ad69cb154e3bad6c99dba6270514a915d409a"}
+{"kernel": "_filter_kernel", "vocab": 129281, "target": "sm_80", "seconds": 0.004424672020832077, "shared_bytes": 32768, "registers": null, "cubin_sha256": "9a9f8f7873b100e60606a0d76477a2ea79cc82d7371c3e57fefdcfbedc5e8f2d"}

@@ -2,10 +2,10 @@
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 STATE="$ROOT/runtime"
-ENGINE=dsv411017-deepinfer-r9-engine
-FRONTEND=dsv411017-deepinfer-r9-api
-OWNER=deepseek-1017-deepinfer-sm80-r9
-BASE_IMAGE_ID=sha256:a63405a72ce202bb8347f17fc2432be0df484b794fba0224fd210b6daff004f6
+ENGINE=dsv411017-deepinfer-r10-engine
+FRONTEND=dsv411017-deepinfer-r10-api
+OWNER=deepseek-1017-deepinfer-sm80-r10
+BASE_IMAGE_ID=sha256:69166b5d0f234671d732ddbd76ca2af91e321b8ca826ecedc22beb4acf13e8f9
 umask 077
 mkdir -p "$STATE" "$STATE/home" "$STATE/cache" "$STATE/tmp"
 fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }

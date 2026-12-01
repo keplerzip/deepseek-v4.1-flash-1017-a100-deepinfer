@@ -1,15 +1,15 @@
 {
   "status": "PASS",
-  "image_tag": "deepseek-v4.1-flash-1017-a100-deepinfer:20261115-r9",
-  "build_image_id": "sha256:69166b5d0f234671d732ddbd76ca2af91e321b8ca826ecedc22beb4acf13e8f9",
+  "image_tag": "deepseek-v4.1-flash-1017-a100-deepinfer:20261201-r10",
+  "build_image_id": "sha256:951e2c5f66b98e5f4741676a12e40d4a11b88fbd4f3097f97826a81d0133a6bc",
   "accepted_image_ids": [
-    "sha256:455b64ede2ce8c3ff7b53b4e0cc717fb2c152e2a7b0d52fdbe17a50c144d5b73",
-    "sha256:54faaf3d42e5e0b01ac29e3dcee8dabc57244420548a56b2a52e198afb3baa8c",
-    "sha256:69166b5d0f234671d732ddbd76ca2af91e321b8ca826ecedc22beb4acf13e8f9"
+    "sha256:5d1e6a6b5152f133cd6f40c480c07be2337fb7a9a527c163389cfbf3251a9032",
+    "sha256:8c28d0fd369f4ab31fba530e57f7102f86cf097e05736e3dcdc4d8221271fde2",
+    "sha256:951e2c5f66b98e5f4741676a12e40d4a11b88fbd4f3097f97826a81d0133a6bc"
   ],
-  "verified_blobs": 27,
-  "verified_blob_bytes": 6244508390,
-  "layers": 22,
-  "archive_bytes": 6244535296,
+  "verified_blobs": 38,
+  "verified_blob_bytes": 6244630877,
+  "layers": 33,
+  "archive_bytes": 6244667392,
   "weights_included": false
 }

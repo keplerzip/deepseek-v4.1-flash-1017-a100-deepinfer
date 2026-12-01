@@ -12,4 +12,4 @@ if ! (image) >/dev/null 2>&1; then
   docker load -i "$ROOT/images/runtime-image.tar"
 fi
 image
-printf 'R9 offline runtime installed. No GPU/device/operator/benchmark checks run.\nUse: bash start.sh --model-dir /path/to/DeepSeek-V4.1-Flash-1017\nDefault port 8005; original R7/R8 containers remain untouched.\n'
+printf 'R10 offline runtime installed. No GPU/device/operator/benchmark checks run.\nUse: bash start.sh --model-dir /path/to/DeepSeek-V4.1-Flash-1017\nDefault port 8005; original R7/R8/R9 containers remain untouched.\n'

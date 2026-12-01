@@ -1,0 +1,44 @@
+W1201 12:52:00.863000 1 r8-venv/lib/python3.12/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:52:00.863000 1 r8-venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:52:00.864000 1 r8-venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:52:04.238000 1 r8-venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Loading out-of-tree offloading spec. This API is experimental and subject to change in the future as we iterate the design.
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Loading out-of-tree secondary tier. This API is experimental and subject to change in the future as we iterate the design.
+{
+  "status": "PASS",
+  "actual_gpu_executed": false,
+  "model": [
+    "DeepseekV41ForCausalLM"
+  ],
+  "protocol_argv": [
+    "deepseek_v41",
+    "deepseek_v41"
+  ],
+  "capacity_configurations": [
+    {
+      "requested_gib": 768,
+      "capacity_gib": 768.0,
+      "staging_gib": 32.0,
+      "bulk_limit_gib": 736.0,
+      "reserve_gib": 500,
+      "safety_margin_gib": 8,
+      "enabled": true,
+      "scope": "whole TP8 engine",
+      "backing": "private anonymous Linux shmem",
+      "survives_restart": false
+    },
+    {
+      "requested_gib": 0,
+      "capacity_gib": 0.0,
+      "staging_gib": 0.0,
+      "bulk_limit_gib": 0.0,
+      "reserve_gib": 500,
+      "safety_margin_gib": 8,
+      "enabled": false,
+      "scope": "whole TP8 engine",
+      "backing": "private anonymous Linux shmem",
+      "survives_restart": false
+    }
+  ]
+}

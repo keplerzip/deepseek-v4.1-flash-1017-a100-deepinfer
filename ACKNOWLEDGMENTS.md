@@ -14,3 +14,7 @@
 - **目标机部署者**：在 8×A100 上部署并回传本次 benchmark PASS、diagnosis PASS、污染提示 [] 的最新性能结果。
 
 本项目的贡献集中在 1017 部署集成、离线组织、来源追踪、官方工具协议接入与完整性处理、HF1/HF2 兼容性修复、Ampere 元数据适配、显式请求优先级转发及性能记录。上游数值内核不作为本项目独立原创工作；本次整机性能也不分摊给任何单个 PR。项目为独立社区集成，第三方项目未为其背书。
+
+R10 使用 vLLM 社区提供的 OffloadingConnector 和多级缓存接口。感谢 canoziia 公开 1017 在 SM80 上的混合 KV 组和周期性检查点配置。R10 的 memfd 主存池及 500 GiB 预留策略由本项目实现。[SM80 部署案例](https://github.com/canoziia/vllm-sm80)
+
+采样修复来自 Tomas Ruiz 与 vLLM 贡献者。视觉预处理改动来自 pisceskkk 与 vLLM 贡献者。[采样 PR](https://github.com/vllm-project/vllm/pull/66792) · [视觉 PR](https://github.com/vllm-project/vllm/pull/70067)

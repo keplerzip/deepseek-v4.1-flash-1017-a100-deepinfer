@@ -1,0 +1,1 @@
+{"status": "PASS", "triton": "interpreter", "device": "CPU", "reference_nucleus": 119, "tiers": [{"tier": 128, "accept": false, "count": 120}, {"tier": 256, "accept": true, "count": 119}]}

@@ -1,8 +1,10 @@
-"""Launch R8 with original 1017 protocol and PR #66497 compute."""
+"""Launch R10 with the 1017 protocol and SM80 engine."""
 import json
 import os
 from pathlib import Path
 import sys
+
+from adapter.host_kv_budget import configure_host_kv, DEFAULT_GIB
 
 
 def arguments(config, executable=None):
@@ -36,6 +38,15 @@ def main():
     assert config['swa_bounded_replay'] is False
     assert config['kv_sharing_fast_prefill'] is False
     assert config['compilation_config']['cudagraph_decoder_replay'] is False
+    plan = configure_host_kv(config, int(os.environ.get('DEEPINFER_CPU_KV_GIB', DEFAULT_GIB)))
+    if plan['enabled']:
+        os.environ['DEEPINFER_KV_STAGING_DIR'] = '/run/deepinfer-kv'
+        # The Ampere indexer requires a packed block-outermost layout.
+        os.environ['VLLM_KV_CACHE_LAYOUT'] = 'BLHNC'
+    Path('/state/host-kv-plan.json').write_text(json.dumps(plan, indent=2) + '\n')
+    status = 'INITIALIZING' if plan['enabled'] else 'DISABLED'
+    Path('/state/host-kv-status.json').write_text(json.dumps({'status': status}) + '\n')
+    print('R10 host KV budget ' + json.dumps(plan), flush=True)
     Path('/state/effective-config.json').write_text(json.dumps(config,indent=2)+'\n')
     os.execv(sys.executable,arguments(config))
 

@@ -71,5 +71,7 @@
   "scheduling_policy": "priority",
   "max_priority_preemptions_per_step": 2,
   "priority_prefill_budget_cap": true,
-  "priority_prefill_budget_cap_tokens": 16
+  "priority_prefill_budget_cap_tokens": 16,
+  "long_prefill_token_threshold": 2048,
+  "long_prefill_token_threshold_adaptive": true
 }

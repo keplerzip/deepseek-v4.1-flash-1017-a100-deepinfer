@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "r9_tag": "r9-stable-20261116",
+  "unchanged_files": {
+    "adapter/__init__.py": "5b4dfe1f244fd2984ccea9830c9f587addc991c45e84287b4ac38fe153b92ef5",
+    "adapter/acceptance_trace.py": "4e6cf1bbd99f4466fc0526c8ab816562b1347796c636b8330f5898870b3a59d0",
+    "adapter/native_token_usage.py": "4b0ba292ced26c7dc33060cba1d885eafb0e558396d568ba0f513c4ed1fce96b",
+    "adapter/official_server.py": "2b53de689a67fa047f71ebb1ece855b36f60c9af4b7adf7c395765039903a7aa",
+    "adapter/request_priority.py": "f613ac560f6c8a9ff8dab08acb673694adec23fcb88cf3882ee4159ef7520016",
+    "adapter/stream_integrity.py": "e74a797d769f4be50762b0a15622167769952f585750e702ca264bbd6f186b5a",
+    "performance.sh": "20732d7d35b860648b6d86354d16baaebc9fa1155949041df3beb7655a11bcb0",
+    "sampling-performance.sh": "02e95dc59364a94df960adffdcd551a7ad9283a8b67188af49f7ff617e39f245",
+    "scripts/check_port.py": "5586bb6b60af7dd408bb30b9852c6e7e3fcd5bb5e75b87541789b9bb1e86a52e",
+    "scripts/frontend.py": "4cee597fd514bf46f2c930e12b89917b036fd6d8116f7546555f2be5ecf1ec6a",
+    "scripts/policy.py": "8f32b8bd4aae3ed72127cbb506387c8a10b01db1d730f5664de53088d8e6fce3",
+    "vendor/official-recipe/source/server-py/main.py": "07c3c12723a2ceabc07610122b88b3f5f6e8bf6b90173c1f49e884b63936748f"
+  },
+  "retained_config_fields": 35,
+  "new_scheduler_fields": [
+    "long_prefill_token_threshold",
+    "long_prefill_token_threshold_adaptive"
+  ]
+}

@@ -1,4 +1,4 @@
-"""R9 shell lifecycle integration with a CPU-only Docker recorder."""
+"""R10 shell lifecycle integration with a CPU-only Docker recorder."""
 import hashlib
 import json
 import os
@@ -13,15 +13,15 @@ from fake_docker import DOCKER_STUB
 ROOT=Path(__file__).resolve().parents[1]
 IMAGE='sha256:'+'b'*64
 
-class R9WorkflowTests(unittest.TestCase):
+class R10WorkflowTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
-        d=Path(self.temp.name);self.root=d/'R9 with spaces';self.root.mkdir()
+        d=Path(self.temp.name);self.root=d/'R10 with spaces';self.root.mkdir()
         for name in ('start.sh','stop.sh','performance.sh'):shutil.copy2(ROOT/name,self.root/name)
         for name in ('scripts','manifests','models','vendor','configs'):(self.root/name).mkdir()
         shutil.copy2(ROOT/'configs/runtime.json',self.root/'configs/runtime.json')
         for name in ('common.sh','validate_1017.py'):shutil.copy2(ROOT/'scripts'/name,self.root/'scripts'/name)
-        (self.root/'manifests/runtime.env').write_text('IMAGE_TAG=test:r9\nIMAGE_ID='+IMAGE+'\n')
+        (self.root/'manifests/runtime.env').write_text('IMAGE_TAG=test:r10\nIMAGE_ID='+IMAGE+'\n')
         m=self.root/'models/DeepSeek-V4.1-Flash-1017';m.mkdir();rows=[]
         for name in ('config.json','tokenizer.json','model.safetensors.index.json'):
             data=b'{"cpu_test_fixture":true}\n';(m/name).write_bytes(data)
@@ -43,23 +43,32 @@ class R9WorkflowTests(unittest.TestCase):
 
     def test_stable_running_is_untouched(self):
         self.state.write_text(json.dumps(dict(containers={'dsv411017-deepinfer-engine':dict(running=True,owner='stable',root='/R7')})))
-        r=self.run_shell('start.sh');self.assertNotEqual(r.returncode,0);self.assertIn('R9 did not stop it',r.stderr)
+        r=self.run_shell('start.sh');self.assertNotEqual(r.returncode,0);self.assertIn('R10 did not stop it',r.stderr)
         self.assertFalse(any(x[0] in ('stop','kill','rm','run') for x in self.calls()))
 
     def test_running_r8_is_untouched(self):
         self.state.write_text(json.dumps(dict(containers={'dsv411017-deepinfer-r8-engine':dict(running=True,owner='stable',root='/R8')})))
-        r=self.run_shell('start.sh');self.assertNotEqual(r.returncode,0);self.assertIn('R9 did not stop it',r.stderr)
+        r=self.run_shell('start.sh');self.assertNotEqual(r.returncode,0);self.assertIn('R10 did not stop it',r.stderr)
         self.assertFalse(any(x[0] in ('stop','kill','rm','run') for x in self.calls()))
+
+    def test_running_r9_is_untouched(self):
+        self.state.write_text(json.dumps(dict(containers={'dsv411017-deepinfer-r9-engine':
+            dict(running=True,owner='stable',root='/R9')})))
+        result=self.run_shell('start.sh')
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('R10 did not stop it',result.stderr)
+        self.assertFalse(any(call[0] in ('stop','kill','rm','run') for call in self.calls()))
 
     def test_no_old_hf2_mount_can_override_new_sampler_metadata(self):
         r=self.run_shell('start.sh');self.assertEqual(r.returncode,0,r.stderr)
         launches=[x for x in self.calls() if x[0]=='run' and '-d' in x]
+        self.assertIn('DEEPINFER_CPU_KV_GIB=768',launches[0])
         self.assertFalse(any('hf2/files' in arg for x in launches for arg in x))
 
     def test_start_publishes_after_health_without_test_gates(self):
         r=self.run_shell('start.sh');self.assertEqual(r.returncode,0,r.stderr)
         calls=self.calls();launch=[x for x in calls if x[0]=='run' and '-d' in x]
-        self.assertEqual([x[x.index('--name')+1] for x in launch],['dsv411017-deepinfer-r9-engine','dsv411017-deepinfer-r9-api'])
+        self.assertEqual([x[x.index('--name')+1] for x in launch],['dsv411017-deepinfer-r10-engine','dsv411017-deepinfer-r10-api'])
         self.assertLess(calls.index(launch[0]),next(i for i,x in enumerate(calls) if x[0]=='exec' and '--health' in x))
         self.assertFalse(any(any(y in arg for y in ('check_perf','check_beta','preflight.py','acceptance.py --suite','benchmark_beta','r7_compute')) for x in calls for arg in x))
         self.assertIn('8005',r.stdout)
@@ -69,9 +78,9 @@ class R9WorkflowTests(unittest.TestCase):
         r=self.run_shell('start.sh',WORKFLOW_PORT_EXIT='1');self.assertNotEqual(r.returncode,0)
         self.assertFalse(any(x[0] in ('stop','rm','kill') or (x[0]=='run' and '-d' in x) for x in self.calls()))
 
-    def test_stop_only_removes_owned_r9_containers(self):
-        state=dict(containers={n:dict(owner='deepseek-1017-deepinfer-sm80-r9',root=str(self.root),running=True)
-            for n in ('dsv411017-deepinfer-r9-engine','dsv411017-deepinfer-r9-api')})
+    def test_stop_only_removes_owned_r10_containers(self):
+        state=dict(containers={n:dict(owner='deepseek-1017-deepinfer-sm80-r10',root=str(self.root),running=True)
+            for n in ('dsv411017-deepinfer-r10-engine','dsv411017-deepinfer-r10-api')})
         state['containers']['dsv411017-deepinfer-engine']=dict(owner='R7',root='/stable',running=True)
         self.state.write_text(json.dumps(state));r=self.run_shell('stop.sh');self.assertEqual(r.returncode,0,r.stderr)
         remaining=json.loads(self.state.read_text())['containers']

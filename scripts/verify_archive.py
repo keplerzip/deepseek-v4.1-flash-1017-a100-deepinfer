@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 import re
 import tarfile
 
-ROOT = 'deepseek-v4.1-flash-1017-a100-deepinfer'
+ROOT = 'deepseek-v4.1-flash-1017-a100-deepinfer-r10'
 EXCLUDED = {'.git', '.build', 'runtime', 'dist', '__pycache__'}
 WEIGHTS = {'.safetensors', '.gguf', '.pt', '.pth', '.bin'}
 BLOCK = 16 * 1024 * 1024
@@ -31,7 +31,10 @@ def verify(path, expected_root=ROOT):
                     if member.uid != 0 or member.gid != 0:
                         raise ValueError('Nonzero tar owner: ' + member.name)
                     relparts = name.parts[1:]
-                    if any(p in EXCLUDED for p in relparts):
+                    # Only top-level runtime/dist are ephemeral. The pinned
+                    # upstream model legitimately contains specialized_decode/runtime.
+                    if ((relparts and relparts[0] in EXCLUDED)
+                            or '.git' in relparts or '__pycache__' in relparts):
                         raise ValueError('Excluded path: ' + member.name)
                     if member.isdir():
                         continue

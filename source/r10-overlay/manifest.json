@@ -1,0 +1,25 @@
+{
+  "release": "20261201-R10",
+  "files": [
+    {
+      "path": "vllm/v1/sample/ops/topk_topp_triton.py",
+      "before_sha256": "e7d2276e9dfd979db3cf7f3574342ab02e5a27a61b2b0b4d0263b5b4668cc74d",
+      "sha256": "05993d56215863bb54ce145f3632a280d154832064cf47b6dfdd553c0ed766bb"
+    },
+    {
+      "path": "vllm/models/deepseek_v41/common/vl_cudagraph.py",
+      "before_sha256": "0197e67cfd382151ae96b51b16b167f1c633f85653f3ba5d1089633ac8802cb1",
+      "sha256": "cafce2c4652e645e82702917deaffcbe9e9cf5da1a322ecfa79fab378a4fcfce"
+    },
+    {
+      "path": "vllm/v1/kv_offload/cpu/shared_offload_region.py",
+      "before_sha256": "0f7d78341631869bf3199281930ec6c1bb4a06ab9ccdf47d14bde7d1a472cd94",
+      "sha256": "63a503fdd3e875abbad0cb8931aaa5da824453da114981c8e59b6060407dfb16"
+    },
+    {
+      "path": "vllm/v1/kv_offload/cpu/gpu_worker.py",
+      "before_sha256": "4791ba53822fa9640a1ff3e2c7abf4e840b6a77c2461b6c76141596c368cad94",
+      "sha256": "658511945810d7ceb1acbccb7cc1233177deb737359e8ffd741e35b548a67929"
+    }
+  ]
+}
